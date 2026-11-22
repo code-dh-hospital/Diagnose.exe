@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1122.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611220-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611220-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611220-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Bổ sung cơ chế hỏi thiết kế trang in X-Quang ở cả 2 trạng thái (Chưa ký và Đã ký) cho tài khoản admin; truyền form cha thực tế cho hộp thoại DevExpress
+- 🐛: Sửa lỗi tài khoản admin bị thiếu khi fallback in thường khiến không hiển thị hộp thoại thiết kế trang in X-Quang; sửa lỗi phiếu đã ký gọi thẳng ViewFileKySoEMR ngắt luồng không hỏi thiết kế
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1100#issuecomment-54244 (hdhiswork/LOI#1100)
+- 📗: current.chidinhcls, current.pskhamha, current.system (cks.ketquacls), current.dmcts, current.xtrareports (Diagnose_Xquang)
+- 📕: Quản trị viên admin khi xem/in kết quả X-Quang ở bất kỳ trạng thái nào (đã ký số hoặc chưa ký số) đều nhận được hộp thoại hỏi thiết kế lại trang in; chọn Đồng ý để mở DevExpress Report Designer, chọn Bỏ qua để xem in hoặc xem file PDF đã ký bình thường
+
 ## [v.3.26.1121.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611210-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611210-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611210-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ giao diện Chẩn đoán hình ảnh (Diagnose) với cơ chế ký số kết quả CLS: Bảo toàn tài khoản `admin` khi in kết quả X-Quang để hiển thị hộp thoại hỏi thiết kế lại trang in; Cảnh báo rõ ràng cho người dùng khi bác sĩ thực hiện Điện tim chưa được cấp Chứng thư số (CTS).
 - 🐛: Khắc phục lỗi khi `cks.ketquacls = 2`, xem kết quả X-Quang không hiện thông báo hỏi thiết kế lại trang in; Khắc phục lỗi in/xem kết quả Điện tim không ký số và không có thông báo lỗi.
