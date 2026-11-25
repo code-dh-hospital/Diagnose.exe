@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1125.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611250-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611250-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611250-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ thư viện `DH.PublicCLS` mới nhất: chuẩn hóa cô lập `idpacs` theo từng dòng dịch vụ khi gửi thủ công / gửi lại PACS và thống nhất cấu trúc HL7 `OBR-2` dạng `|[idpacs]^[idpacs]|`.
+- 🐛: Khắc phục lỗi mất/trùng `idpacs` khi xử lý theo `idchidinh` và chuẩn hóa `OBR-2`, `ORC-12` khi gửi chỉ định từ phân hệ Chẩn đoán hình ảnh (`Diagnose`).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1052 , https://i.dh-his.com/hdhiswork/LOI/issues/1103
+- 📗: Không thay đổi cấu trúc CSDL tại `Diagnose`; sử dụng `current.chidinhcls` và `current.pacs_message_log`.
+- 📕: Mở Chẩn đoán hình ảnh (`Diagnose`) -> Chọn chỉ định chưa gửi -> Bấm Gửi PACS -> Lưu đúng `idpacs` riêng cho từng dịch vụ và xuất `OBR-2` chuẩn `|[idpacs]^[idpacs]|`.
+![Minh chứng kiểm thử](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1052/debug-image-publiccls-pacsdispatcher-bac-si-va-idpacs.png)
+
 ## [v.3.26.1122.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611220-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611220-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611220-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Bổ sung cơ chế hỏi thiết kế trang in X-Quang ở cả 2 trạng thái (Chưa ký và Đã ký) cho tài khoản admin; truyền form cha thực tế cho hộp thoại DevExpress
 - 🐛: Sửa lỗi tài khoản admin bị thiếu khi fallback in thường khiến không hiển thị hộp thoại thiết kế trang in X-Quang; sửa lỗi phiếu đã ký gọi thẳng ViewFileKySoEMR ngắt luồng không hỏi thiết kế
