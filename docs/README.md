@@ -6,6 +6,19 @@
 
 #
 
+## [v.3.26.1126.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611260-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611260-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611260-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [DH.PublicCLS] Chuẩn hóa tích hợp PACS VIETRAD (JSON thuần theo PDF Mục 3.3.1–3.3.6) trên 1 luồng điều phối chung với `ECO_HL7`: chuẩn hóa JSON Order/Cancel (`status = 'NEW'/'CANCELLED'`, `priority`, `healthInsurance`), phân tích phản hồi Array/Object lỗi, tạo link Viewer ký MD5 (`serviceID`, `user`, `expires`, `signature`), đọc kết quả `orders[].diagnosis[]` và bổ sung `EnrichBhytDates` (`bnnoitru` / `psdangky`) cùng timeout động `EOptionPACS`.
+- 🐛: [DH.PublicCLS] Khắc phục sai lệch payload JSON gửi Vietrad khi gửi/hủy chỉ định và chữ ký MD5 link Viewer, giữ tương thích ngược hoàn toàn với `ECO_HL7` và các chế độ PACS hiện có.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1058
+- ☑: https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/355
+- 📗: Đọc hạn thẻ BHYT từ `current.bnnoitru` / `current.psdangky`, cấu hình `current.coderun` (`EOptionPACS`), cập nhật/rollback `current.chidinhcls.idpacs` (`varchar(50)`). Không thay đổi hàm `badt_dhs.insertdiagnose`.
+- 📕: Trên phân hệ `Diagnose` (EXE chính), chỉ định/hủy/xem phim PACS cấu hình `VIETRAD_JSON` vận hành thống nhất qua `DH.PublicCLS` trên 1 luồng chung với `ECO_HL7`.
+- Tài liệu mô tả: [Tích hợp PACS VIETRAD (JSON thuần) và InsertDiagnose - Issue #1058](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DH-PACS/Mo-ta-Tich-hop-PACS-VIETRAD-JSON-va-InsertDiagnose-issue-1058.md)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1058/debug-image-publiccls-vietradjson-send-cancel-viewer.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1058/debug-image-diagnose-vietradjson-fullflow.png)
+![](https://images-worker.tlt15.workers.dev/i/01a2169b-9319-73e0-82ce-58431ecd581a)
+![](https://images-worker.tlt49.workers.dev/i/01a2169b-5e8a-75c7-a427-af67d337bc37)
+
 ## [v.3.26.1125.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611250-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611250-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611250-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ thư viện `DH.PublicCLS` mới nhất: chuẩn hóa cô lập `idpacs` theo từng dòng dịch vụ khi gửi thủ công / gửi lại PACS và thống nhất cấu trúc HL7 `OBR-2` dạng `|[idpacs]^[idpacs]|`.
 - 🐛: Khắc phục lỗi mất/trùng `idpacs` khi xử lý theo `idchidinh` và chuẩn hóa `OBR-2`, `ORC-12` khi gửi chỉ định từ phân hệ Chẩn đoán hình ảnh (`Diagnose`).
