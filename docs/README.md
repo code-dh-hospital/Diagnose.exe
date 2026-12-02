@@ -6,6 +6,19 @@
 
 #
 
+## [v.3.26.1202.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612020-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612020-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612020-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Utilities.Executable] Chuẩn hóa điều phối Bộ ê kíp thực hiện (`ClsDiagnoseEkipHelper`), phủ đồng bộ `dtEkip` lên toàn bộ 15 form kết quả CĐHA/TDCN (`SA`, `NS1`, `MO`, `NS2`, `CCT`, `MRI`, `XQ`, `XQKTS`, `TDCN`, ...) và bổ sung thanh hiển thị chế độ + nút **Hủy bộ ê kíp** trên `FrmDSBacSi`.
+- 🐛: [Utilities.Executable] Sửa triệt để lỗi form `NS2`/`CCT`/`MRI`/`XQ`/`XQKTS` không nhận bộ ê kíp, lỗi vi phạm ràng buộc `ekippt_loai_chk` (`"01"`/`"02"`) khi xóa/chỉnh thành viên trực, lỗi chế độ trực thủ công kích hoạt nhầm bộ ê kíp và lỗi `mamay.Split(';')` làm mất fallback `GetMaMayNV`.
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1104#issuecomment-56501 (hdhiswork/LOI#1104)
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1104#issuecomment-56503 (hdhiswork/LOI#1104)
+- 📗: Không thay đổi cấu trúc CSDL; đảm bảo mọi bản ghi lưu `current.ekippt` chỉ dùng mã `CHINH`/`PHU`/`GIUPVIEC`/`VANHANH`. Tài liệu: [Mo-ta-loi-1104-dong-bo-ekip-khi-thay-doi-bo-ekip.md](../../Mo-ta-he-thong/DIAGNOSE/Mo-ta-loi-1104-dong-bo-ekip-khi-thay-doi-bo-ekip.md)
+- 📕: Trên phân hệ `Diagnose` (EXE chính), thao tác Bộ ê kíp, Hủy bộ ê kíp, chọn trực thủ công và lưu kết quả trên toàn bộ 15 form CLS hoạt động đồng nhất.
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1104/debug-image-diagnose-frmdsbacsi-retest_chon_bo_ekip.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1104/debug-image-diagnose-frmdsbacsi-retest_xoa_thanh_vien.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1104/debug-image-diagnose-frmsieuamnoisoi-retest_mo_sa200.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1104/debug-image-diagnose-frmsieuamnoisoi-retest_luu_sa200.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1104/debug-image-diagnose-frmdanhsach-retest_ketqua_pttt.png)
+
 ## [v.3.26.1129.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611291-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611291-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32611291-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [Utilities.Executable] Đồng bộ thành viên ê kíp thực hiện trực tiếp từ danh mục `current.dmekip` (hoặc `current.lichtruc_diagnose` khi tùy chỉnh trực tiếp) trên `FrmDSBacSi`, `FrmDanhSach`, `ClsEkipFlyoutHelper` và `FrmSieuAmNoiSoi`.
 - 🐛: [Utilities.Executable] Khắc phục lỗi khi thay đổi/xóa thành viên bộ ê kíp trong danh mục nhưng nút con mắt và dữ liệu lưu `current.ekippt` vẫn giữ bộ ê kíp cũ; bổ sung hộp thoại xác nhận hiển thị danh sách cũ/mới khi lưu kết quả phát hiện thay đổi ê kíp.
