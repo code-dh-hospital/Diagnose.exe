@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1204.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612040-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612040-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612040-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đóng gói phát hành lại `Diagnose.exe` đồng bộ đầy đủ với `DH.PublicCLS.dll` (`3.26.1203.1`), `OTH.XForms.v.1.0.dll` (`1.26.1203.0`) và `OTH.Entity.dll` (`1.26.1203.0`) trên `dhlibraries`, áp dụng cấu hình mapping `EOptionPACS.ModalityGroupMap` (`dmloaicls.maloai -> orders[].group`).
+- 🐛: Đảm bảo bản đóng gói CI `Diagnose.exe` mang đúng `DH.PublicCLS.dll v.3.26.1203.1` mới nhất hỗ trợ mapping động theo `dmloaicls` và lọc `kho` phi hình ảnh an toàn.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1058
+- 📗: Đọc bảng `ModalityGroupMap` từ `current.coderun` (`code = 'EOptionPACS'`), ghi log kiểm toán vào `current.pacs_message_log` và cập nhật/rollback `current.chidinhcls.idpacs`. Tài liệu mô tả: [Mo-ta-Tich-hop-PACS-VIETRAD-JSON-va-InsertDiagnose-issue-1058.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DH-PACS/Mo-ta-Tich-hop-PACS-VIETRAD-JSON-va-InsertDiagnose-issue-1058.md)
+- 📕: Đóng gói lại bộ cài `Diagnose` đồng bộ đầy đủ DLL mới nhất từ `dhlibraries`.
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1058/debug-image-diagnose-vietradjson-fullflow.png)
+
 ## [v.3.26.1203.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612030-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612030-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612030-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ phân hệ Chẩn đoán hình ảnh (`Diagnose.exe`) sử dụng `DH.PublicCLS` mới hỗ trợ cấu hình mapping nhóm máy `EOptionPACS.ModalityGroupMap` theo `dmloaicls` (`XQ/XQKTS -> DR`, `CCT -> CT`, ...) khi gửi/hủy/cập nhật/xem ảnh PACS VIETRAD & đối tác khác.
 - 🐛: Đảm bảo các phiếu X-Quang gửi từ `Diagnose` áp dụng đúng `orders[].group` từ cấu hình `EOptionPACS` và hiển thị thông báo đồng bộ.
