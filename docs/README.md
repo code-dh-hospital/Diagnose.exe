@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1203.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612030-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612030-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612030-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ phân hệ Chẩn đoán hình ảnh (`Diagnose.exe`) sử dụng `DH.PublicCLS` mới hỗ trợ cấu hình mapping nhóm máy `EOptionPACS.ModalityGroupMap` theo `dmloaicls` (`XQ/XQKTS -> DR`, `CCT -> CT`, ...) khi gửi/hủy/cập nhật/xem ảnh PACS VIETRAD & đối tác khác.
+- 🐛: Đảm bảo các phiếu X-Quang gửi từ `Diagnose` áp dụng đúng `orders[].group` từ cấu hình `EOptionPACS` và hiển thị thông báo đồng bộ.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1058
+- 📗: Sử dụng cấu hình JSON `EOptionPACS.ModalityGroupMap` trong `current.coderun`, cập nhật `current.chidinhcls.idpacs` và log `current.pacs_message_log`. Tài liệu mô tả: [Mo-ta-Tich-hop-PACS-VIETRAD-JSON-va-InsertDiagnose-issue-1058.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DH-PACS/Mo-ta-Tich-hop-PACS-VIETRAD-JSON-va-InsertDiagnose-issue-1058.md)
+- 📕: Đóng gói phát hành EXE `Diagnose` đồng bộ với thư viện lõi `DH.PublicCLS`.
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1058/debug-image-diagnose-vietradjson-fullflow.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1058/debug-image-publiccls-vietradjson-send-cancel-viewer.png)
+
 ## [v.3.26.1202.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612020-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612020-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612020-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [Utilities.Executable] Chuẩn hóa điều phối Bộ ê kíp thực hiện (`ClsDiagnoseEkipHelper`), phủ đồng bộ `dtEkip` lên toàn bộ 15 form kết quả CĐHA/TDCN (`SA`, `NS1`, `MO`, `NS2`, `CCT`, `MRI`, `XQ`, `XQKTS`, `TDCN`, ...) và bổ sung thanh hiển thị chế độ + nút **Hủy bộ ê kíp** trên `FrmDSBacSi`.
 - 🐛: [Utilities.Executable] Sửa triệt để lỗi form `NS2`/`CCT`/`MRI`/`XQ`/`XQKTS` không nhận bộ ê kíp, lỗi vi phạm ràng buộc `ekippt_loai_chk` (`"01"`/`"02"`) khi xóa/chỉnh thành viên trực, lỗi chế độ trực thủ công kích hoạt nhầm bộ ê kíp và lỗi `mamay.Split(';')` làm mất fallback `GetMaMayNV`.
