@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1213.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612130-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612130-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612130-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đóng gói bản cập nhật tích hợp chữ ký số Viettel MySign (`loai = 1`) và hỗ trợ chạy song song đa nhà cung cấp (SoftDream `loai = 0` + Viettel MySign `loai = 1`) cho phân hệ Chẩn đoán hình ảnh (`Diagnose`, tích hợp `DH.ChuKySo v.24.26.1213.0` & `XtraRPT v.3.26.1213.0`).
+- 🐛: Nâng timeout ký số lên `120s` và vẽ khung chữ ký Viettel 1:1 theo khung `XRLabel` `<<SIGN>>` trên phiếu kết quả CĐHA (không ảnh hưởng layout SoftDream cũ).
+- ☑: [hdhiswork/YEUCAU#1104](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1104#issuecomment-60095 (hdhiswork/YEUCAU#1104)) | [PR C# #525](https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/pulls/525) | [PR NodeJS #10](https://i.dh-his.com/code-dh-hospital/dh-javascript-sources/pulls/10)
+- 📗: Không thay đổi cấu trúc CSDL; dùng chung `cks.url` và `current.dmcts` (`loai = 0` SoftDream, `loai = 1` Viettel MySign).
+- 📕: Ký số phiếu kết quả CĐHA qua `XFrmPdfSignVerification` với tài khoản Viettel MySign đã bật "Lưu phiên ký tự động".
+  ![Ký số Phiếu KQXN thật bằng Viettel MySign trên XFrmPdfSignVerification](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1104/debug-image-his-xfrmpdfsign-phieuthathis-viettel-live.png)
+
 ## [v.3.26.1208.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612080-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612080-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612080-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [DH.XML4750, DH.DALCLS] Tăng tốc lưu KQ CĐHA: sửa câu kiểm tra thời gian theo nhân viên và 3 câu kiểm tra `pskhamha` để dùng index.
 - 🐛: [DH.XML4750, DH.DALCLS] Lưu KQ X-quang ~3 phút tại PK Medic Miền Đông (câu kiểm tra theo nhân viên nối nhầm `ha.makb = ha.makb`, các câu `ngaycd::date` quét toàn bảng `pskhamha`). Đối chiếu trên bản sao lưu đơn vị: tổng ~23 giây → ~0,15 giây / lần lưu, kết quả kiểm tra giống hệt.
