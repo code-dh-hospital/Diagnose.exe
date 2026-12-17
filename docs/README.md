@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1217.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612171-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612171-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612171-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ phát hành kèm thư viện `DH.ChuKySo.v.24.26.1217.2` và `XtraRPT.v.3.26.1217.2` (chặn cứng trùng CTS ký XML BHXH `xml = 1`, bổ sung `ORDER BY` xác định, và thông báo tường minh khi ký PDF với tài khoản gắn cờ `xml = 1`).
+- 🐛: Đóng gói lại bản phát hành đồng bộ bản vá hậu kiểm toán `TOLAPTRINH#201#issuecomment-64681`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/201#issuecomment-64681 (hdhiswork/TOLAPTRINH#201)
+- 📗: Zero-DDL.
+- 📕: Tài liệu mô tả chi tiết: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Chu-ky-so/Mo-ta-tolaptrinh-201-chan-trung-cts-xml-va-cboloai.md
+
 ## [v.3.26.1217.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612170-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612170-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612170-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Dồn nhật ký **Đợt 2 (`TOLAPTRINH#205` — A10, A11, A12)** cho phân hệ Chẩn đoán hình ảnh (`Diagnose.exe`, phụ thuộc `DH.XML4750`, `OTH.XForms.v.1.2`, `Utilities`, `Utilities.Executable`): nâng cấp toàn bộ 15 form CĐHA, hộp thoại `Bắt đầu thực hiện` (`XFrmBatDauThucHienCDHA`), kiểm tra chéo mã máy (`mamay.thoigianthuchien.toithieu`) và nhân viên (`nhanvien.thoigian.kb.cls`) sang hộp thoại đếm lùi / chọn nhanh 1-click dùng chung `XFrmChoLuuThoiGianBacSi`.
 - 🐛: Giữ nguyên 100% nhánh cảnh báo hỏi (`canhbao:1` / `mucapdung:1` dùng `XMsgBox.Ques`) và tối ưu hiệu năng truy vấn `GetNgayKetQuaNhanVien` (nhanh 14.8x–40x trên CSDL 60+ GB).
