@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1218.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612181-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612181-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612181-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đóng gói bản cập nhật phân hệ CĐHA/TDCN (`Diagnose.exe`) tích hợp `DH.ReportCLS` và `Utilities.Executable`: đặt sẵn marker ký số DHS `kysoEMR_S2`/`kysoEMR_S1` đúng khung chữ ký trên `XtraPhieuCNHoHap_CN_design` và đồng bộ `strID` DHS (`KQ_...`) giữa `FrmDanhSach` và `FrmCNHoHap2` / `FrmCNHoHap`.
+- 🐛: Khắc phục lỗi `AddExactS1S2` chèn đè marker `##{S2}##`/`##{S1}##` lên `KẾT LUẬN`/`LỜI DẶN` khi ký DHS lần đầu và lỗi lệch `strID` khi ký/hủy ký qua lại giữa màn hình danh sách và màn hình chi tiết Chức năng Hô Hấp.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1122#issuecomment-65459 (hdhiswork/YEUCAU#1122)
+- 📗: Zero-DDL 100% (không thay đổi cấu trúc CSDL). Riêng mã mặc định `EMR_CHUCNANGHOHAP` trong `OTH.Entity/BADT/DHS.cs` giữ nguyên `""` chờ phía triển khai DHS cung cấp mã chuẩn `fileDocTypeCode`.
+- 📕: Thực hiện theo tài liệu [Mo-ta-tolaptrinh-194-nen-tang-in-kyso-hop-nhat.md](../../Mo-ta-he-thong/Chu-ky-so/Mo-ta-tolaptrinh-194-nen-tang-in-kyso-hop-nhat.md). ![Trước/Sau marker S1/S2](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1122/debug-image-diagnose-xtraphieucnhohap-truoc-sau-marker-s1-s2.png)
+
 ## [v.3.26.1218.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612180-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612180-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612180-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ phát hành kèm thư viện `DH.ChuKySo.v.24.26.1218.0` (hỗ trợ Viettel MySign theo đơn vị `#64647`, mở đồng bộ ký PDF cho VNPT SmartCA `loai = 3`, cache CTS tổ chức XML4750).
 - 🐛: Đóng gói lại bản phát hành đồng bộ bản cập nhật `YEUCAU#1111#64746`.
