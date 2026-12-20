@@ -6,6 +6,31 @@
 
 #
 
+## [v.3.26.1221.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612210-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612210-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612210-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Thêm provider REST PACS Việt Tiến và cấu hình MWL, API key được che trong audit log.
+- 🐛: Chặn báo thành công giả khi ACK rỗng, thu hồi mã khi lỗi và ngăn gửi tự động lặp khi chưa đối soát.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1138
+- 📗: Dùng current.chidinhcls và current.pacs_message_log, không chạy DDL từ ứng dụng.
+- 📕: GET_RESULT, hủy, viewer và PDF thông báo chưa được đối tác hỗ trợ.
+- 📗: DH-02: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/PACS/Mo-ta-yeucau-1138-viettien-modern-pacs.md
+- 📕: E2E WinForms loopback mock (0% PII, S3 HTTP 200):
+![Tắt PACS Legacy · 0 POST](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-debug-image-diagnose-legacy.png)
+![Bật Modern Việt Tiến](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-debug-image-diagnose-enabled.png)
+![Cấu hình XFrmOptionPACS · khóa đã che](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-debug-image-diagnose-config.png)
+![Kiểm tra HEAD 200](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-debug-image-diagnose-head.png)
+![MWL ACK giả lập · 10 trường](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-debug-image-diagnose-mwl-ack.png)
+![HTTP 401](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-debug-image-diagnose-http401.png)
+![HTTP 500](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-debug-image-diagnose-http500.png)
+![Timeout](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-debug-image-diagnose-timeout.png)
+![HTTP 200 body rỗng](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-debug-image-diagnose-http200-empty.png)
+![ACK duplicate mâu thuẫn bị từ chối](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-debug-image-diagnose-duplicate-ack.png)
+![GET_RESULT HTTP 200 rỗng · chưa hỗ trợ](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-debug-image-diagnose-get-result.png)
+![Hủy chỉ định chưa hỗ trợ · giữ idpacs](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-debug-image-diagnose-cancel-unsupported.png)
+![So sánh Tắt/Bật PACS](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-458_debug-image-diagnose-viettien-before-after.png)
+![Ma trận lỗi biên MWL](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612201958-456_debug-image-diagnose-viettien-failure-matrix.png)
+![CANCEL_RESULT chưa hỗ trợ · XMsgBox thật](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612202226-20261221-debug-image-diagnose-viettien-cancel-result-unsupported.png)
+![Viewer chưa hỗ trợ · XMsgBox thật](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612202226-20261221-debug-image-diagnose-viettien-viewer-unsupported.png)
+
 ## [v.3.26.1220.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612202-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612202-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612202-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đóng gói build đồng bộ lại đúng thứ tự phụ thuộc DAG (`DH.ChuKySo` -> `XtraRPT` -> `DH.ReportCLS` -> `Diagnose`) sau khi `DH.ChuKySo.dll` `24.26.1220.1`, `XtraRPT.dll` `3.26.1220.1` và `DH.ReportCLS.dll` `3.26.1220.1` đã lên `dhlibraries` để gói `.msi` đóng kèm đúng toàn bộ DLL mới cho Item #182.
 - 🐛: Khắc phục lệch thứ tự build lần trước (`Diagnose.exe 3.26.1220.1` build trước `XtraRPT.dll 3.26.1220.0`) và chuẩn hóa commit message `Diagnose.v.3.26.1220.2` để CI `@dhgitea` tự đăng lên `TOLAPTRINH#229` (đã E2E trên DB thực tế PKĐK Phương Nam ca `SA31`, mẫu `XtraPhieuSieuAm_SA_design`: cờ `'0'` dùng giờ CA thật `T2`, cờ `'1'` lượt 1 `SER-454` đóng đúng `T1` `07:37:38 20/12/2026`, lượt 2 `SER-178` giữ giờ CA thật `T2` 0 rò `T1`).
