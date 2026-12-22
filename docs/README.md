@@ -6,6 +6,16 @@
 
 #
 
+## [v.3.26.1222.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612222-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612222-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612222-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đóng gói bản cập nhật phân hệ CĐHA/TDCN (`Diagnose.exe`) đồng bộ `Utilities.v.1.26.1222.0`, `Utilities.Executable.v.1.26.1222.1`, `XtraRPT`, `DH.XML4750`, `OTH.Entity`: tích hợp Menu In & Ký số Hợp nhất (`#194`) và `AutoSignOnSave` cho 12 form Diagnose (`FrmXQuang`, `FrmXQuangNhuAnh`, `FrmSieuAmNoiSoi`, `FrmChupCT`, `FrmChupMRI`, `FrmDTDN`, `FrmNoiSoiTMH`, `FrmSieuAmTim*`, `FrmThamDoChucNang_MS_CD01`) cùng `FrmCNHoHap`/`FrmCNHoHap2`, và mapping ký số XtraReport đủ 3 block (`EMR_Info`, `EMR_XtraPara`, `HIS_Info`).
+- 🐛: Sửa lỗi đóng form nhầm khi chọn `PrintOnly` hoặc tắt `AutoSignOnSave` (`ShouldCloseFormAfterInKySo`), bổ sung null-check `benhnhan` trong `GetDhsStrId`/`BuildDhsHoso`. **Ghi chú 3 mẫu TT32 chưa bổ sung:** `18/BV-02`, `20/BV-02`, `26/BV-02`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/210
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/194
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/206
+- 📗: Zero-DDL 100% (`current.coderun` `print_sign_unified_option`, `current.uuid_state`).
+- 📕: Kiểm chứng E2E `#194` trên `FrmXQuang` (`dh-his-bridge v3.30.3`): ![e2e-194-frmxquang](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/bridge-debug/202612220152-198_composed_horizontal_1797904166411.png)
+  - Đối soát Web EMR `/kho` CĐHA: ![e2e-kho-cdha-3block](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/bridge-debug/202612220152-final_step_363.png)
+
 ## [v.3.26.1222.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612221-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612221-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612221-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [YEUCAU#1138 – Việt Tiến Phase 1] Hiển thị rõ ca gửi PACS Việt Tiến chưa có ACK và lý do DI189 bị bỏ qua.
 - 🐛: Yêu cầu đối soát Worklist trước khi gửi thủ công lại sau HTTP 200.
