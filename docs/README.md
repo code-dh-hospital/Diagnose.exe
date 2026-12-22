@@ -6,6 +6,16 @@
 
 #
 
+## [v.3.26.1222.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612221-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612221-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612221-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [YEUCAU#1138 – Việt Tiến Phase 1] Hiển thị rõ ca gửi PACS Việt Tiến chưa có ACK và lý do DI189 bị bỏ qua.
+- 🐛: Yêu cầu đối soát Worklist trước khi gửi thủ công lại sau HTTP 200.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1138
+- 📗: Các cột audit hiện hữu được sử dụng, không có DDL. [Đặc tả DH-02](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/PACS/Mo-ta-yeucau-1138-viettien-modern-pacs.md)
+- 📕: Kiểm tra Worklist trước khi đồng ý gửi lại. Chờ mẫu ACK thật trước khi bật tại cơ sở mới.
+![debug-image-diagnose-viettien-phase1-tc1-tc3-tc5-tc6.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612220159-debug-image-diagnose-viettien-phase1-tc1-tc3-tc5-tc6.png)
+![debug-image-diagnose-viettien-phase1-tc4-gui-lap.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612220159-debug-image-diagnose-viettien-phase1-tc4-gui-lap.png)
+![debug-image-diagnose-viettien-phase1-tc5-di189.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1138/202612220159-debug-image-diagnose-viettien-phase1-tc5-di189.png)
+
 ## [v.3.26.1222.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612220-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612220-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612220-NasDHSolutions.json)</sup></sup></sub>
 - ✨: TOLAPTRINH#238 (PA A-V2): Đóng gói `OTH.Entity.dll`, `OTH.XForms.v.1.2.dll` & `Utilities.Executable.dll` hỗ trợ tùy chọn để trống `NV thực hiện` & `Máy thực hiện` ở ca đầu tiên và tự nhớ NV/Máy đã chọn trong phiên RAM `Diagnose.exe` (khi không chọn Bộ ê kíp `Item #175`).
 - 🐛: Bảo toàn 100% hành vi mặc định (TẮT = `false`), ưu tiên Bộ ê kíp (`Item #175`), bảo toàn dữ liệu khi cập nhật ca `dath = 4`, hiệu lực tức thì không cần khởi động lại app khi Admin bật/tắt trên `HospitalAdmin`, và đồng bộ gia cố `DataSource is DataTable` (`TOLAPTRINH#236`).
