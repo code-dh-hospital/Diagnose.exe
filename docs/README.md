@@ -6,6 +6,16 @@
 
 #
 
+## [v.3.26.1222.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612224-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612224-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612224-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Phát hành lại `Diagnose.exe` (`3.26.1222.4`) đồng bộ `OTH.Entity.v.1.26.1222.3`, `HosPre.DataAccess.v.1.26.1222.0`, `Hospital.v.3.26.1222.0`, `DH.XML4750.v.1.26.1222.0`, `XtraRPT.v.3.26.1222.1`, `Utilities.v.1.26.1222.0`, `Utilities.Executable.v.1.26.1222.1`: tích hợp Menu In & Ký số Hợp nhất (`#194`) và `AutoSignOnSave` cho 12 form Diagnose cùng `FrmCNHoHap`/`FrmCNHoHap2`, và mapping ký số XtraReport đủ 3 block (`EMR_Info`, `EMR_XtraPara`, `HIS_Info`).
+- 🐛: Đóng gói lại sau khi sửa lỗi CI/CD build `XtraRPT.dll` đồng bộ cùng `OTH.Entity.dll` (`1.26.1222.3`); **Ghi chú 3 mẫu TT32 chưa bổ sung:** `18/BV-02`, `20/BV-02`, `26/BV-02`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/210
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/194
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/206
+- 📗: Zero-DDL 100% (`current.coderun` `print_sign_unified_option`, `current.uuid_state`).
+- 📕: Kiểm chứng E2E `#194` trên `FrmXQuang`: ![e2e-194-frmxquang](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/bridge-debug/202612220152-198_composed_horizontal_1797904166411.png)
+  - Đối soát Web EMR `/kho` CĐHA: ![e2e-kho-cdha-3block](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/bridge-debug/202612220152-final_step_363.png)
+
 ## [v.3.26.1222.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612223-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612223-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612223-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Tổng hợp Phase 2 PACS Việt Tiến (`VIETTIEN_REST`) theo `Tich HIS-RIS.pdf`: `CREATE`/`UPDATE` 12 trường (`action`, `targetAe`), `QUERY`, `CANCEL`, `GET_RESULT` và mở `pacsUrl` an toàn (`http`/`https`) trên màn hình CĐHA (`Diagnose`). Không tự gọi `LIST`/`CLEANUP`.
 - 🐛: Đảm bảo khóa an toàn `UPDATE`/`CANCEL` khi ca đã có kết quả, yêu cầu khớp `accessionNumber` với `status="OK"`, fallback `TargetAeMap` không phân biệt hoa/thường, cho phép gửi lại sau hủy thành công, giữ nguyên `Expect100Continue=false` (`PR #737`) và `btnKetQua` (`PR #742`).
