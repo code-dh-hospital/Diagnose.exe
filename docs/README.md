@@ -6,6 +6,22 @@
 
 #
 
+## [v.3.26.1224.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612240-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612240-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612240-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ luồng Lập phiếu PTTT tại `Diagnose` (`FrmThuThuatPhauThuat`) qua `DH.DALCLS`, `DH.XML4750`, `Utilities.Executable`: lọc ICD đã xóa, bổ sung CĐ phụ trước/sau, in Mẫu `06/BV-02` TT32 + `UnifiedPrintSignButtonHelper` (`YEUCAU#1130`), bật `Giấy cam kết PTTT TT32` và `prefill` BS chính.
+- 🐛: Khắc phục tình trạng popup ICD lấy cả mã đã xóa, thiếu CĐ phụ, tự bật Crystal `MS: 14/BV-01` cũ và lỗi ngoại trú `xfrmGiayChapThuan_PhauThuat`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/250
+- 📗: Zero-DDL 100%.
+- 📕: Đã kiểm chứng E2E qua `dh-his-bridge` trên DB `pkpn_16122026_chuadoisoat_e2e` (0% PII). Tài liệu: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DIAGNOSE/Mo-ta-dong-bo-lap-phieu-pttt-diagnose-mau06-tt32.md
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-frmicdchon2-active13626.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-frmprintpreview-phieupttt-06bv02.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-frmthuthuatphauthuat-layout.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-xfrmgiaychapthuan-prefill.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-frmicdchon2-bacsi6.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-frmthuthuatphauthuat-cdphu.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-kyso-phieupttt-06bv02.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-prescription-regression-giaycamket.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-treatment-regression-giaycamket.png)
+
 ## [v.3.26.1223.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612230-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612230-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612230-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [PA A · Dồn nhật ký từ `DH.PublicCLS` & `Utilities`] Phân hệ CĐHA (`Diagnose`) khi `SAVINA_MODERN` gửi kết quả `ORU^R01` dùng builder riêng `SavinaPacsProvider.BuildHl7OruMessage(...)` thay cho `HL7Builder.BuildORU(...)`.
 - 🐛: Sửa lỗi `OBX-5` chứa `\r` làm vỡ segment HL7 (38 → 8 segment) khi lưu kết quả ở `FrmChupCT` và các form CĐHA gọi `ExportHL7Report_Savina`; bảo toàn 100% Legacy (`92013`/`96148`/`96152`) và các provider khác.
