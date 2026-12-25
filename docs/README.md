@@ -6,6 +6,37 @@
 
 #
 
+## [v.3.26.1225.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612250-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612250-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612250-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [PA 2] Tổng hợp thay đổi từ `OTH.Entity`, `DH.PublicCLS`, `OTH.XForms.v.1.0`, `DH.ReportCLS`, `Utilities`, `Utilities.Executable`: cấu hình mẫu link xem film PACS (`{ORC-2}`/`{OBR-2}`) & tự mở theo từng loại CLS (`dmloaicls`), kiểm tra an toàn URL, chống mở lặp 2 tab, tối ưu 0 query `GetIDPacs` khi `maloai` tắt tự mở, giữ bấm tay `Xem KQ PACS` luôn mở.
+- 🐛: Vá P1 #4 (`OTH.Entity` thiếu `GetResultEndpoint`), bug `SavinaPacsProvider.BuildViewerUrl` map `{OBR-2}` sang `idpacs` và bỏ fallback chết `/viewer?order=`, vá P1 #6 thủ công (`OBX|^URL` khi pattern rỗng), sửa `UseMnemonic=false` trên nhãn xem trước `&service_id=`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1136#issuecomment-69251 (hdhiswork/YEUCAU#1136)
+- 📗: Zero-DDL 100% (lưu JSON trong `current.coderun`, `code = 'EOptionPACS'`).
+- 📕: 66/66 unit test PASS, Release DAG 13/13 build 0 lỗi, E2E loopback `127.0.0.1:18941` trên DB clone `tmp_repro_yc1136_69251` (0% PII):
+  - Case 1 (pattern rỗng): 0 hit `/viewer?order=`, bấm tay fallback `/token` → `/get-result` → `/viewImgsH?...&source=obx_url`.
+  - Case 2 (`CH967` `XQKTS`, `CH929` `CCT`): sinh đúng `ris_exam_id=<idpacs>&service_id=<idpacs>`, bảo toàn `GetResultEndpoint`.
+  - Case 3 (`SI335` `SA`): 0 tự mở, 0 query `GetIDPacs`, bấm tay vẫn mở đúng URL.
+  - Case 4 (`CH982` `MRI` `idpacs=""`, URL `javascript:alert(1)`): cảnh báo/chặn đúng.
+  - Cấu hình URL mẫu `XFrmOptionPACS`: ![XFrmOptionPACS URL mẫu](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1136/202612250240-945_debug-image-admin-xfrmoptionpacs-savina-viewer-url-v3.png)
+  - Chặn URL nguy hiểm (`javascript:alert(1)`): ![XFrmOptionPACS chặn URL](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1136/202612250240-943_debug-image-admin-xfrmoptionpacs-invalid-url-blocked-v2.png)
+  - Tab 3 `Mapping Nhóm Máy (dmloaicls)`: ![XFrmOptionPACS Tab 3](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1136/202612250240-939_debug-image-admin-xfrmoptionpacs-tab3-auto-open.png)
+  - Case 3 `SI335` (`SA`, không tự mở, 0 query `GetIDPacs`): ![SI335 SA không tự mở](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1136/202612250257-940_debug-image-diagnose-si335-sa-no-auto-open-v2.png)
+  - Case 2 & 3 bấm tay `Xem KQ PACS` trên `FrmDanhSach`: ![FrmDanhSach Xem KQ PACS](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1136/202612250240-942_debug-image-diagnose-frmdanhsach-pa2-cases-clean.png)
+---
+- ✨: Đồng bộ luồng Lập phiếu PTTT tại `Diagnose` (`FrmThuThuatPhauThuat`) qua `DH.DALCLS`, `DH.XML4750`, `Utilities.Executable`: lọc ICD đã xóa, bổ sung CĐ phụ trước/sau, in Mẫu `06/BV-02` TT32 + `UnifiedPrintSignButtonHelper` (`YEUCAU#1130`), bật `Giấy cam kết PTTT TT32` và `prefill` BS chính.
+- 🐛: Khắc phục tình trạng popup ICD lấy cả mã đã xóa, thiếu CĐ phụ, tự bật Crystal `MS: 14/BV-01` cũ và lỗi ngoại trú `xfrmGiayChapThuan_PhauThuat`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/250
+- 📗: Zero-DDL 100%.
+- 📕: Đã kiểm chứng E2E qua `dh-his-bridge` trên DB `pkpn_16122026_chuadoisoat_e2e` (0% PII). Tài liệu: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DIAGNOSE/Mo-ta-dong-bo-lap-phieu-pttt-diagnose-mau06-tt32.md
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-frmicdchon2-active13626.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-frmprintpreview-phieupttt-06bv02.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-frmthuthuatphauthuat-layout.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-xfrmgiaychapthuan-prefill.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-frmicdchon2-bacsi6.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-frmthuthuatphauthuat-cdphu.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-diagnose-kyso-phieupttt-06bv02.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-prescription-regression-giaycamket.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-250/debug-image-treatment-regression-giaycamket.png)
+
 ## [v.3.26.1224.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612240-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612240-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612240-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ luồng Lập phiếu PTTT tại `Diagnose` (`FrmThuThuatPhauThuat`) qua `DH.DALCLS`, `DH.XML4750`, `Utilities.Executable`: lọc ICD đã xóa, bổ sung CĐ phụ trước/sau, in Mẫu `06/BV-02` TT32 + `UnifiedPrintSignButtonHelper` (`YEUCAU#1130`), bật `Giấy cam kết PTTT TT32` và `prefill` BS chính.
 - 🐛: Khắc phục tình trạng popup ICD lấy cả mã đã xóa, thiếu CĐ phụ, tự bật Crystal `MS: 14/BV-01` cũ và lỗi ngoại trú `xfrmGiayChapThuan_PhauThuat`.
