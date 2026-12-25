@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1225.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612254-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612254-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612254-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Tổng hợp bản phát hành `Diagnose.exe` kèm `DH.ChuKySo.dll` (`v.24.26.1225.1`, commit `3a31e46`) lọc đúng `PHIEU_CHIDINH_CLS` trong `LaySigningTimeChiDinh`, parse chuẩn ISO-8601 có offset (`UTC Z -> UTC+7`) và log chẩn đoán 0% PII.
+- 🐛: Khắc phục lấy nhầm giờ ký của `PHIEU_DIENTIM` (`07:31:10`) thay vì `PHIEU_CHIDINH_CLS` (`07:31:16`) khi `/get-metadata` trả nhiều bản ghi; giữ fallback an toàn khi không có bản ghi khớp.
+- ☑: Item #261 — https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/229 (PR #809)
+- 📗: Zero-DDL 100%.
+- 📕: Đã kiểm chứng PASS 100% (0% PII): loopback HTTP 5/5 PASS & E2E WinForms `Diagnose.exe` ca thật `DT01` (BEFORE `08:40:00` → AFTER `07:31:16` → Case B fallback `07:31:10`; đủ 5/5 ảnh S3 HTTP 200 trong `DH.ChuKySo/docs/README.md`).
+
 ## [v.3.26.1225.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612253-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612253-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612253-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Tổng hợp bản phát hành `Diagnose.exe` kèm `XtraRPT.dll` (`v.3.26.1225.0`, commit `d037b7d`) bổ sung `SignEntry.SignedDocumentName`, chuẩn hóa `DemSoBuocKy` và bộ helper hủy ký thông minh `TryHuyKySoWithSmartFallback`.
 - 🐛: Khắc phục lỗi hủy ký số phiếu XQuang (PKĐK Phương Nam `96148`) báo `Không tìm thấy tài liệu`: đồng bộ `SignedDocumentName` (cả QT10+QT4 lẫn fallback `_0`/`_0_1`), chỉ fallback candidate khi lỗi thật sự là không tìm thấy tài liệu và giữ nguyên lỗi gốc (`KHONG_CO_QUYEN`, `SAI_TRANG_THAI`, mạng/timeout), sửa `DemSoBuocKy` tránh trả `0` làm `isSaveFile=false` khi cùng BS chỉ định & KQ.
