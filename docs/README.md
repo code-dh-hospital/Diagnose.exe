@@ -6,6 +6,72 @@
 
 #
 
+## [v.3.26.1229.0]()
+
+### v.3.26.1229.0 — 1 payload ký số 3 tầng thống nhất + sửa #287 và view giaycv_tt01 (TOLAPTRINH#282 · TOLAPTRINH#287 · PR #869)
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Vị trí trên phần mềm (UI HIS):** `Prescription` → **Khám bệnh** (`FrmKhamBenh`: Phiếu hẹn, Phiếu thỏa thuận TT), **Bệnh án Ngoại trú** (`FrmBenhAnNgoaiTru`: Phiếu theo dõi điều trị TT32 `36/BV2`, `FrmTKBANTRHM` / `FrmTKBANTYHCT` nút **Tóm tắt** `52/BV2`), **Chuyển viện** (`FrmChuyenVien` → **In - Ký số** `giaycv_tt01`); `Diagnose` → **Chẩn đoán** (`FrmDanhSach` → **Kết quả** Siêu âm); `Treatment` (đồng bộ thư viện ký số 3 tầng nội trú).
+- **Mục đích:** Chuẩn hóa kiến trúc ký số **3 tầng** với **1 payload duy nhất** từ DH-HIS gửi lên dịch vụ ký số Go (`manv_dang_nhap`, `nguoi_thao_tac`, `luot_ky[]` sắp xếp rõ `thu_tu`, `vai_tro`, `vi_tri_kyso`, `thoi_gian_ky`, `uuid`, `du_lieu_dac_ta`, PDF). Dịch vụ ký số Go tự quyết định duy nhất theo biến môi trường **`EMR_KY_THEO_QUY_TRINH`**: `false` = ký thẳng theo `thu_tu` bằng `current.dmcts` (kể cả khi người đăng nhập như `admin`/`00` chưa có CTS, ghi đủ dual-audit `manv_trinhky=00`, `ky_thay=true`); `true` = trình ký tuần tự `DA_TRINH_KY`, không ký thay.
+- **Cấu hình & tương thích:**
+  - **Yêu cầu CSDL:** **`Zero-DDL 100%`** (không thêm bảng/cột/index, tương thích PostgreSQL `9.4+`).
+  - **Biến môi trường:** **KHÔNG thêm** `EMR_CHO_PHEP_KY_THAY`. **CHỈ** dùng duy nhất **`EMR_KY_THEO_QUY_TRINH`** trên dịch vụ ký số Go.
+  - **Tương thích dịch vụ ký số Go:** Bắt buộc cập nhật **`dh-chukyso-go >= 1.26.1229.0`** đồng bộ với bộ 6 repo C# này.
+- **Lưu ý kiểm tra riêng (không chặn bản phát hành này):**
+  - Tại `Prescription/Forms/FrmChuyenVien.cs:2103`, nút **In - Ký số** vẫn truyền `pInTrucTiep=true` nên ký thẳng (cả `DA_KY` và `DA_TRINH_KY` đều chạy đúng) mà chưa mở hộp kiểm chứng `XFrmPdfSignVerification`.
+  - Log dịch vụ Go PocketBase ghi nhận `PAdES valid=false, sigs=1` trên tệp xuất bản QR của `giaycv_tt01` (`ENV 1`) — theo dõi riêng phía kiểm định PAdES/QR.
+  - Bố cục trang 2 trắng & ẩn `xrLabel20` của `Prescription_PhieuThoaThuanTT` là đặc thù mẫu XML gốc (đã tách theo dõi riêng).
+- **Bảng phiên bản đồng bộ (6 repo DAG — PR #869):**
+
+| Tầng | Module | Phiên bản mới |
+| :---: | :--- | :--- |
+| 1 | `XtraRPT.dll` | `v.3.26.1229.0` |
+| 2 | `DH.XML4750.dll` | `v.1.26.1229.0` |
+| 3 | `HospitalToaThuoc.dll` | `v.1.26.1229.0` |
+| 4 | `Prescription.exe` | `v.3.26.1229.0` |
+| 4 | `Diagnose.exe` | `v.3.26.1229.0` |
+| 4 | `Treatment.exe` | `v.4.26.1229.0` |
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: Đóng gói lại theo cây DAG để đồng bộ XtraRPT.dll v.3.26.1229.0 cho phân hệ Chẩn đoán hình ảnh / Siêu âm (đã E2E PASS cả 2 ENV: ENV 1 DA_KY_DU 438+253, ENV 2 DA_TRINH_KY chờ 438).
+- 🐛: Gỡ bỏ hoàn toàn chặn cục bộ `choPhepKyThay=false` / `enforceAccountLock` và không đổ oan thiếu CTS cho `00` (`admin`) khi không nằm trong `luot_ky[]`; giữ nguyên `IsSubmittedForApproval=true` khi server trả đồng thời `DA_TRINH_KY` + `manv_thieu_cts[]`; không rơi về fallback plaintext CTS khi gặp lỗi server (`TIMEOUT`, `HTTP_ERROR`, `NETWORK_ERROR`, `UNAUTHORIZED`, `VALIDATION_ERROR`).
+- 🐛: Mở lại màn hình ký số trên `FrmTKBANTRHM` và `FrmTKBANTYHCT` ngay cả khi `EmrBant.BatHoSoEmrTaiKhamBenh=false` (sửa `TOLAPTRINH#287`); giữ nguyên bố cục không đụng `dhlibraries`/`otherlibraries` hay `dh-javascript-sources`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/282
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/287
+- 📗: Kiểm thử E2E Vòng 4 (tài khoản `admin`/`00`, `in_dmcts=false`, Zero-DDL, `0% PII`, `0% QR`): **ENV 1 (`EMR_KY_THEO_QUY_TRINH=false`)** đạt **7/7 phiếu `DA_KY` / `DA_KY_DU`** (`9/9` dòng `emr_trinhky` `trang_thai=2`, `manv_trinhky=00`, `ky_thay=true`, `TT32` mở lại trả file cache `22 ms`, `0` popup `00` thiếu CTS, `8` `POST /kyso → 200`, `0` HTTP `400`); **ENV 2 (`EMR_KY_THEO_QUY_TRINH=true`)** cùng bộ C# đạt **5/5 phiếu `DA_TRINH_KY`** (`7/7` dòng `emr_trinhky` `trang_thai=1`, `ky_thay=null`, `6` `POST /kyso → 200`, `0` HTTP `400`).
+- 📕: Zero-DDL — không phát sinh script SQL thay đổi cấu trúc CSDL.
+
+### Ảnh kiểm chứng E2E Vòng 4 (12/12 HTTP 200 · 0% PII · 0% QR)
+
+- ENV 1 (false) — `Prescription_PhieuHen` (`DA_KY`, `1/1p`, `admin`/`00` ký qua BS `318`):
+  ![ENV 1 (false) — Prescription_PhieuHen (DA_KY, 1/1p, admin/00 ký qua BS 318)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612290104-616_capture_r4-rx_1798506269461.png)
+- ENV 1 (false) — `Prescription_PhieuThoaThuanTT` (`DA_KY`, `admin`/`00` ký qua BS `318`):
+  ![ENV 1 (false) — Prescription_PhieuThoaThuanTT (DA_KY, admin/00 ký qua BS 318)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612290105-618_capture_r4-rx_1798506327286.png)
+- ENV 1 (false) — `XRptPhieuTheoDoiDieuTriTT32` (`DA_KY_DU`, `admin`/`00` ký qua BS `626`, mở lại trả cache `22 ms`):
+  ![ENV 1 (false) — XRptPhieuTheoDoiDieuTriTT32 (DA_KY_DU, admin/00 ký qua BS 626, mở lại trả cache 22 ms)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612290107-620_capture_r4-rx_1798506411068.png)
+- ENV 1 (false) — `SieuAm` `SA201` (`DA_KY_DU`, `admin`/`00` ký qua BS `438` + `253`):
+  ![ENV 1 (false) — SieuAm SA201 (DA_KY_DU, admin/00 ký qua BS 438 + 253)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612290114-627_capture_r4-diag_1798506825724.png)
+- ENV 1 (false) — `Prescription_TomTatBANTRHM` (`#287`, `DA_KY`, `BatHoSoEmrTaiKhamBenh=false`, BS `516`):
+  ![ENV 1 (false) — Prescription_TomTatBANTRHM (#287, DA_KY, BatHoSoEmrTaiKhamBenh=false, BS 516)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612290108-623_capture_r4-rx_1798506505308.png)
+- ENV 1 (false) — `Prescription_TomTatBANTYHCT` (`#287`, `DA_KY`, `BatHoSoEmrTaiKhamBenh=false`, BS `524`):
+  ![ENV 1 (false) — Prescription_TomTatBANTYHCT (#287, DA_KY, BatHoSoEmrTaiKhamBenh=false, BS 524)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612290109-624_capture_r4-rx_1798506556596.png)
+- ENV 2 (true) — `SieuAm` alert `DA_TRINH_KY` (chờ cấp 1 NV `438`):
+  ![ENV 2 (true) — SieuAm alert DA_TRINH_KY (chờ cấp 1 NV 438)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612290115-628_capture_r4-diag_1798506922063.png)
+- ENV 2 (true) — `SieuAm` PDF chưa ký (`Ký lần 1` còn sáng):
+  ![ENV 2 (true) — SieuAm PDF chưa ký (Ký lần 1 còn sáng)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612290116-630_capture_r4-diag_1798506956263.png)
+- ENV 2 (true) — `Prescription_PhieuHen` alert `DA_TRINH_KY` (chờ cấp 1 NV `318`):
+  ![ENV 2 (true) — Prescription_PhieuHen alert DA_TRINH_KY (chờ cấp 1 NV 318)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612290116-629_capture_r4-rx_1798506947907.png)
+- ENV 2 (true) — `XRptPhieuTheoDoiDieuTriTT32` idempotent alert `DA_TRINH_KY` (chờ cấp 1 NV `626`):
+  ![ENV 2 (true) — XRptPhieuTheoDoiDieuTriTT32 idempotent alert DA_TRINH_KY (chờ cấp 1 NV 626)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612290117-632_capture_r4-rx_1798507037101.png)
+- ENV 2 (true) — `Prescription_TomTatBANTRHM` alert `DA_TRINH_KY` (chờ cấp 1 NV `516`):
+  ![ENV 2 (true) — Prescription_TomTatBANTRHM alert DA_TRINH_KY (chờ cấp 1 NV 516)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612290119-633_capture_r4-rx_1798507122391.png)
+- ENV 2 (true) — `Prescription_giaycv_tt01` alert `DA_TRINH_KY` (chờ cấp 1 NV `574`):
+  ![ENV 2 (true) — Prescription_giaycv_tt01 alert DA_TRINH_KY (chờ cấp 1 NV 574)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612290120-634_capture_r4-rx_1798507223667.png)
+
 ## [v.3.26.1228.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612281-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612281-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612281-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
