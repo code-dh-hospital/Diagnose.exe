@@ -6,6 +6,41 @@
 
 #
 
+## [v.3.26.1229.1]()
+
+### Nhật ký phát hành Diagnose.exe v.3.26.1229.1 · 2026-12-26
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- Mở **Chẩn đoán → Kết quả**. Trong 16 form trả kết quả, nút **Tiền sử CLS** (`btnTienSu`, **Alt+T** hoặc **F8**) nằm cạnh **Bỏ qua** khi nhập/sửa hoặc **Đóng** khi xem.
+- Cửa sổ **Tiền sử CLS** chọn **★ Cùng DV / vùng (N)** khi có dữ liệu phù hợp. Chọn **Tất cả theo lượt (K)** để duyệt kết quả theo lượt khám. Khi N=0, cửa sổ tự chọn danh sách theo lượt và hiển thị thông báo. Chuyển phạm vi bằng **Máy này** hoặc **Tất cả CĐHA**.
+- Chọn một dòng để xem **Mô tả**, **Kết luận** và **Lời dặn** dạng văn bản. Dùng splitter để điều chỉnh chiều cao khung chi tiết. Mở phiếu bằng nút **Xem** trên dòng, nút **Xem phiếu KQ**, nhấp đúp hoặc **Enter**.
+- Tính năng có hiệu lực mặc định, dùng dữ liệu và chỉ mục hiện có theo **Zero-DDL**. Giữ khả năng tương thích cho ba nhóm khách hàng đang triển khai, chữ ký constructor 12 tham số và cách mở cửa sổ MDI từ `FrmDanhSach`.
+- Triển khai cùng Utilities.Executable.dll v.1.26.1229.1. Diagnose nạp DLL từ dhlibraries theo tham chiếu hiện có.
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: Phát hành Diagnose.exe đồng bộ với Utilities.Executable.dll v.1.26.1229.1 để đưa chức năng Tiền sử CLS vào phân hệ Chẩn đoán.
+- 🐛: Chuyển RTF trong Mô tả, Kết luận và Lời dặn thành văn bản. Khi mở phiếu, dùng thông tin của dòng được chọn, gồm khóa kết quả và kỳ kế toán.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/301
+
+#### Ảnh kiểm chứng E2E · 10/10 HTTP 200 · 0% PII · 0% QR
+
+1. [Bảng ưu tiên ở 1024×768](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item355/202612290812-972_item355_final_priority_1024.png)
+2. [Lời dặn dạng văn bản](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item355/202612290812-973_item355_final_plain_loidan_1024.png)
+3. [Xem phiếu kết quả](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item355/202612290812-971_item355_final_preview_report.png)
+4. [Chuyển sang toàn bộ lượt khi N=0](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item355/202612290820-975_item355_final_fallback_n0.png)
+5. [Cảnh báo khi K=0](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item355/202612290820-977_item355_final_warning_k0.png)
+6. [Đối chiếu thanh nút trước và sau](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item355/202612290820-974_item355_baseline_toolbar_comparison.png)
+7. [Thanh nút Siêu âm ở chế độ nhập](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item355/202612290820-976_item355_final_add_toolbar.png)
+8. [Điện tim ở 1024×768](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item355/202612290812-970_item355_final_dtdn_1024.png)
+9. [X-quang ở 1024×768](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item355/202612290820-978_item355_final_xquang_1024.png)
+10. [Nội soi tai mũi họng ở 1024×768](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/item355/202612290822-979_item355_final_tmh_1024.png)
+
+---
+
+#
+
 ## [v.3.26.1229.0]()
 
 ### v.3.26.1229.0 — 1 payload ký số 3 tầng thống nhất + sửa #287 và view giaycv_tt01 (TOLAPTRINH#282 · TOLAPTRINH#287 · PR #869)
