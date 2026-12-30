@@ -6,6 +6,24 @@
 
 #
 
+## [v.3.26.1230.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612302-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612302-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612302-NasDHSolutions.json)</sup></sup></sub>
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (TOLAPTRINH#283)
+- **Mục đích & màn hình:** `Diagnose.exe` (tích hợp `DH.ReportCLS` — `ClsHinhAnh.cs`, `clsPrintInfo.cs`) — phát hành đồng bộ chuẩn hóa luồng ký số kết quả CĐHA (Siêu âm, X-Quang, CT, MRI, Nội soi, CN Hô hấp, Monitor) theo nguyên tắc **3 tầng DH-EMR**.
+- **Mặc định bật/tắt:** Kích hoạt theo tham số hiện hành `cks.url` (địa chỉ `dh-chukyso-go`) và `cks.ketquacls` (`0`: tắt, `1`: thủ công, `2`: tự động ký). Quy trình trình ký tuân tự do Tầng 3 (`EMR_KY_THEO_QUY_TRINH`) quyết định.
+- **Yêu cầu CSDL / dịch vụ:** **Zero-DDL 100%** (PostgreSQL 9.4+). Tương thích `dh-chukyso-go v1.26.1228.1+`, `dh-emr-web-go` (`a134ab52ed`), `XtraRPT` (`PR #848`+) và `DH.ReportCLS v3.26.1230.1`.
+- **Hướng dẫn:** [Wiki dh-assets/dh-huong-dan](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki) · Đặc tả: [Mo-ta-chuan-hoa-ky-so-emr-3-tang-4-nhom-tolaptrinh-283.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Chu-ky-so/Mo-ta-chuan-hoa-ky-so-emr-3-tang-4-nhom-tolaptrinh-283.md)
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: [Diagnose | TOLAPTRINH#283] Phát hành đồng bộ `Diagnose.exe` kèm `DH.ReportCLS v3.26.1230.1`: chuẩn hóa `MaNvTrinhKy = XtraRPT.Xtra.GetManvByTaikhoanlv(taikhoan)`, bổ sung `TenPhieu`, chuẩn hóa `pModule = Diagnose` ở `ClsHinhAnh.cs` và `clsPrintInfo.cs`.
+- 🐛: Khắc phục lỗi P0 mạo danh tài khoản đăng nhập (`taikhoan = tkKq`) tại `clsPrintInfo.cs`, bỏ gán nhầm `TenNvTrinhKy` và bỏ khóa cứng `NguoiKyTheoThuTu[1/2]` ở cả `ClsHinhAnh.cs` và `clsPrintInfo.cs`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/283
+- 📗: Zero-DDL 100%. Kiểm chứng `EXPLAIN ANALYZE` trên `pkpn_26122026_full`: `current.chidinhcls` (`Index Scan`, `0.573 ms`), `current.pskhamha` (`Index Scan`, `0.236 ms`).
+- 📕: Đã kiểm chứng E2E trên `pkpn_26122026_full` cả Case 1 (`192.168.50.88:5441`, `DA_KY_DU`, đủ `DHEmrContext`) và Case 2 (`dh-chukyso-go`: `tknhu5` → `DA_KY`, `admin`/`dhkiet` → `DA_TRINH_KY`) + Web EMR `dh-emr-web-go` (`0% PII`):
+  - ![E2E Case 1 ClsHinhAnh & Case 2 DA_KY / DA_TRINH_KY (0% PII)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-283/202612300659-922_composed-283-v3-case1-case2.png)
+  - ![E2E Web EMR dh-emr-web-go PHIEU_DIENTIM DA_KY (0% PII)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-283/202612300713-924_composed-283-v3-web-emr-phieu-dientim.png)
+  - ![E2E Trước/Sau DH.ReportCLS (0% PII)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-283/202612300423-909_composed-283-before-after-reportcls-v2.png)
+  - ![E2E dh-emr-web-go Case 3 (0% PII)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-283/202612300609-911_dh_emr_web_go_case3_clean.png)
+
 ## [v.3.26.1230.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612301-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612301-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612301-NasDHSolutions.json)</sup></sup></sub>
 
 ### Diagnose.v.3.26.1230.1 — Thống nhất View URL & QR PACS đa hãng, sửa log #73869 & tồn đọng #67482 (YEUCAU#1138 · PR #898)
