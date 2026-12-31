@@ -6,6 +6,33 @@
 
 #
 
+## [v.3.26.1231.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612314-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612314-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612314-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Diagnose (chẩn đoán hình ảnh, thăm dò chức năng): phát hành cùng `DH.ChuKySo.dll` 24.26.1231.0 - khung chữ ký Viettel MySign trên phiếu hiện theo cấu hình của đơn vị: ảnh chữ ký nhân viên (bên trái, bên phải hoặc phía trên), người ký, chức danh, ngày ký, viền, dấu tích.
+- 🐛: Ký PDF 1 người bằng Viettel MySign không kèm metadata nay ghi đúng mã nhân viên của người ký.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/316
+- 📗: Không thêm bảng, cột.
+- 📕: Cần `DH.ChuKySo.dll` 24.26.1231.0 và dịch vụ ký số Go 1.26.1231.2 trở lên. Cấu hình tại HospitalAdmin, chưa cấu hình thì khung ký giữ như cũ. Hướng dẫn: [Huong-dan-cau-hinh-khung-chu-ky-viettel-tolaptrinh-316.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Chu-ky-so/Huong-dan-cau-hinh-khung-chu-ky-viettel-tolaptrinh-316.md) ([Local Relative](../../Mo-ta-he-thong/Chu-ky-so/Huong-dan-cau-hinh-khung-chu-ky-viettel-tolaptrinh-316.md))
+  - ![Ô chữ ký mẫu theo 4 lựa chọn](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-316/debug-image-dhchukyso-khungkyviettel-o-chu-ky-mau.png)
+  - ![Chữ ký trên PDF - máy chủ Viettel giả lập](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-316/debug-image-dhchukysogo-khungkyviettel-pdf-da-ky.png)
+
+## [v.3.26.1231.3]()
+
+## Diagnose.v.3.26.1231.3
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Nội dung:** Phát hành đồng bộ `Diagnose.exe` tiêu thụ `XtraRPT 3.26.1231.4`, `DH.ReportCLS 3.26.1231.2`, `Utilities.Executable 1.26.1231.1`: đồng bộ quy tắc phiên BS trực & thông báo 3 dòng rõ ràng khi `DA_TRINH_KY`, giữ audit kép người bấm máy thật.
+- **CSDL:** Zero-DDL 100% (tương thích PostgreSQL 9.4+).
+- **Phiên bản đồng bộ DAG:** `XtraRPT 3.26.1231.4` → `DH.ReportCLS 3.26.1231.2`, `Utilities.Executable 1.26.1231.1` → `Diagnose 3.26.1231.3`.
+
+### Phần 2 — Chi tiết kỹ thuật & bằng chứng E2E (`0% PII`)
+- ✨: Consumer rebuild đồng bộ `XtraRPT 3.26.1231.4` + `DH.ReportCLS 3.26.1231.2` + `Utilities.Executable 1.26.1231.1` (bỏ ép `tkHienThi`, `OnCancelDhEmr` dùng `this.manv` thật, cảnh báo 3 dòng `DA_TRINH_KY`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/315
+- 📗: Zero-DDL 100%. E2E ký số thật `50.88:5441` (`EMR_KY_THEO_QUY_TRINH=false`): `96148 SA200` (2 cấp), `96148 DT01` (2 cấp), `96148 Đơn thuốc TT05` PASS; `96152 SA201` (`175; 317`) chưa có CTS trên `:5441`; live `true` kiểm bằng **31/31 unit tests**.
+- ![96148 SA200 và DT01 ký số DH-EMR thật trên 50.88:5441](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-315/202612310629-867_item401_real5088_96148_sa_dt_signed_v2.png)
+- ![96148 Đơn thuốc TT05 (FrmRaToa) và zoom dấu tích xanh cấp 2 SA200](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-315/202612310629-869_item401_real5088_96148_rx_and_zoom_v3.png)
+
+#
+
 ## [v.3.26.1231.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612310-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612310-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FDiagnoseexe%2F32612310-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (Item #391 · PA 1 · PR #915)
